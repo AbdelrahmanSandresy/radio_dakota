@@ -1,0 +1,41 @@
+.now-playing-card {
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 10px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.now-playing-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.now-playing-song {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+  text-align: center;
+}
+
+.skip-btn {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #222;
+  color: #fff;
+  border: 2px solid #222;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.skip-btn:hover {
+  background: #444;
+  border-color: #444;
+}
