@@ -1,19 +1,23 @@
 .playlist-card {
-  background: #fff;
-  border: 2px solid #222;
+  background: #12121c;
+  border: 1px solid #2e2e42;
   border-radius: 10px;
   padding: 16px;
   flex: 1;
 }
 
 .playlist-label {
-  font-size: 1rem;
+  font-size: 0.8rem;
   font-weight: 700;
   margin-bottom: 12px;
-  border: 2px solid #222;
+  border: 1px solid #3b3b55;
   border-radius: 6px;
   padding: 6px 12px;
   display: inline-block;
+  color: #c4b5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #1a1a26;
 }
 
 .playlist-list {
@@ -30,30 +34,31 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.95rem;
-  color: #333;
+  color: #cbd5e1;
   padding: 2px 0;
 }
 
 .playlist-empty {
-  color: #aaa;
+  color: #4a4a65;
   font-style: italic;
   font-size: 0.9rem;
 }
 
 .delete-btn {
   background: none;
-  border: 1px solid #ccc;
+  border: 1px solid #2e2e42;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.75rem;
-  color: #888;
+  color: #64748b;
   padding: 2px 6px;
   line-height: 1;
   flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
 }
 
 .delete-btn:hover {
-  background: #fee2e2;
+  background: #2d1515;
   border-color: #f87171;
-  color: #c0392b;
+  color: #f87171;
 }

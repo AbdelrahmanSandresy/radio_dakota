@@ -1,6 +1,6 @@
 .add-song-card {
-  background: #fff;
-  border: 2px solid #222;
+  background: #12121c;
+  border: 1px solid #2e2e42;
   border-radius: 10px;
   padding: 16px;
   display: flex;
@@ -14,7 +14,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   text-align: center;
-  color: #333;
+  color: #94a3b8;
 }
 
 .add-song-btn {
@@ -22,18 +22,20 @@
   height: 44px;
   font-size: 1.5rem;
   font-weight: 700;
-  background: #fff;
-  border: 2px solid #222;
+  background: #1a1a26;
+  border: 1px solid #7c3aed;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
+  color: #c4b5fd;
+  transition: background 0.15s;
 }
 
 .add-song-btn:hover {
-  background: #f0f0f0;
+  background: #2a1a4e;
 }
 
 .add-song-form {
@@ -46,15 +48,22 @@
 .add-song-input {
   width: 100%;
   font-size: 0.85rem;
-  border: 2px solid #222;
+  border: 1px solid #2e2e42;
   border-radius: 6px;
   padding: 8px 10px;
   box-sizing: border-box;
   outline: none;
+  background: #0e0e14;
+  color: #e2e8f0;
 }
 
 .add-song-input:focus {
-  border-color: #555;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.add-song-input::placeholder {
+  color: #4a4a65;
 }
 
 .add-song-actions {
@@ -67,28 +76,30 @@
   padding: 7px 0;
   font-size: 0.85rem;
   font-weight: 600;
-  background: #222;
+  background: #7c3aed;
   color: #fff;
-  border: 2px solid #222;
+  border: none;
   border-radius: 6px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .add-song-submit:hover {
-  background: #444;
-  border-color: #444;
+  background: #6d28d9;
 }
 
 .add-song-cancel {
   padding: 7px 10px;
   font-size: 0.85rem;
-  background: #fff;
-  border: 2px solid #ccc;
+  background: transparent;
+  border: 1px solid #2e2e42;
   border-radius: 6px;
   cursor: pointer;
-  color: #666;
+  color: #64748b;
+  transition: background 0.15s;
 }
 
 .add-song-cancel:hover {
-  background: #f5f5f5;
+  background: #1a1a26;
+  color: #94a3b8;
 }
