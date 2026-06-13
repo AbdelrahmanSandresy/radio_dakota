@@ -2,17 +2,28 @@ import { useState } from 'react'
 import { usePlaylist } from '../contexts/PlaylistContext'
 import './AddSong.css'
 
-export default function AddSong() {
-  const { addSong } = usePlaylist()
-  const [open, setOpen] = useState(false)
-  const [value, setValue] = useState('')
+const EMPTY = { title: '', artist: '', duration: '', url: '' }
 
-  function handleSubmit(e) {
+export default function AddSong() {
+  const { addSong, loading } = usePlaylist()
+  const [open, setOpen] = useState(false)
+  const [fields, setFields] = useState(EMPTY)
+
+  function handleChange(e) {
+    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault()
-    const trimmed = value.trim()
-    if (!trimmed) return
-    addSong(trimmed)
-    setValue('')
+    const { title, artist, duration, url } = fields
+    if (!title.trim() || !artist.trim() || !duration || !url.trim()) return
+    await addSong({ title: title.trim(), artist: artist.trim(), duration, url: url.trim() })
+    setFields(EMPTY)
+    setOpen(false)
+  }
+
+  function handleCancel() {
+    setFields(EMPTY)
     setOpen(false)
   }
 
@@ -28,18 +39,46 @@ export default function AddSong() {
           <input
             className="add-song-input"
             type="text"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="Song name"
+            name="title"
+            value={fields.title}
+            onChange={handleChange}
+            placeholder="Song title"
             autoFocus
+            required
+          />
+          <input
+            className="add-song-input"
+            type="text"
+            name="artist"
+            value={fields.artist}
+            onChange={handleChange}
+            placeholder="Artist"
+            required
+          />
+          <input
+            className="add-song-input"
+            type="number"
+            name="duration"
+            value={fields.duration}
+            onChange={handleChange}
+            placeholder="Duration (seconds)"
+            min="1"
+            required
+          />
+          <input
+            className="add-song-input"
+            type="url"
+            name="url"
+            value={fields.url}
+            onChange={handleChange}
+            placeholder="Song URL"
+            required
           />
           <div className="add-song-actions">
-            <button className="add-song-submit" type="submit">Add</button>
-            <button
-              className="add-song-cancel"
-              type="button"
-              onClick={() => { setOpen(false); setValue('') }}
-            >
+            <button className="add-song-submit" type="submit" disabled={loading}>
+              {loading ? '…' : 'Add'}
+            </button>
+            <button className="add-song-cancel" type="button" onClick={handleCancel}>
               ✕
             </button>
           </div>

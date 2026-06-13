@@ -9,9 +9,9 @@ export default function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const success = login(password)
+    const success = await login(password)
     if (success) {
       navigate('/home')
     } else {

@@ -57,6 +57,12 @@
   transition: background 0.15s, color 0.15s;
 }
 
+.playlist-error {
+  color: #f87171;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
 .delete-btn:hover {
   background: #2d1515;
   border-color: #f87171;

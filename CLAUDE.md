@@ -13,20 +13,35 @@ npm run lint      # Run ESLint
 
 ## Architecture
 
-This is a React 19 + Vite frontend for **radioDakota** — a collaborative playlist/song-request app for Dakota cohort students and instructors.
+React 19 + Vite SPA for **radioDakota** — a collaborative playlist/song-request app for Dakota cohort students and instructors.
 
-**Current state:** The project is in early scaffolding. `src/App.jsx` is the default Vite starter template; the actual application UI has not been built yet.
+### Routing
 
-**Planned app structure** (from `skeleton/appDesign.md`):
-- **Login page** — password-protected entry to the app
-- **Home/Player view** — shows the currently playing song and the queued song list
-- **Song request flow** — any authenticated user can add songs to the queue (PUT/POST)
-- **Instructor controls** — privileged users can skip or delete tracks (requires role distinction)
+`src/main.jsx` wraps `<App>` in `<BrowserRouter>`. App defines two routes:
+- `/` → `LoginPage` (public)
+- `/home` → `HomePage` (guarded by `ProtectedRoute`, which redirects to `/` if not logged in)
 
-**User types:**
-- Regular listeners — can view now-playing, view queue, add song requests
-- Instructors — same as listeners plus skip/delete tracks
+### State — two React Contexts
 
-**Routing:** `react-router-dom` v7 is installed; routes have not been wired up yet. Entry point is `src/main.jsx` → `src/App.jsx`.
+**`AuthContext`** (`src/contexts/AuthContext.jsx`) — lives at the app root, persists for the session.
+- Passwords are hardcoded: `'instructor'` → `{ isLoggedIn: true, isInstructor: true }`, `'dakota'` → listener.
+- Exposes `{ isLoggedIn, isInstructor, login }` via `useAuth()`.
 
-**Design references:** `skeleton/radio_home.png` and `skeleton/login_page.png` contain the intended UI mockups.
+**`PlaylistContext`** (`src/contexts/PlaylistContext.jsx`) — mounted inside `HomePage`, so it resets on navigation away. All queue state is in-memory; a page refresh resets to `SEED_SONGS`.
+- Exposes `{ nowPlaying, queue, addSong, skipSong, deleteSong }` via `usePlaylist()`.
+- `nowPlaying` is always `queue[0]`.
+
+### Components
+
+| Component | Role |
+|---|---|
+| `NowPlaying` | Shows `queue[0]`; renders Skip button only for instructors |
+| `Playlist` | Renders full queue; renders per-item delete button only for instructors |
+| `AddSong` | Toggle-open form; any authenticated user can add |
+| `ProtectedRoute` | Redirects unauthenticated users to `/` |
+
+Each component has a co-located `.css` file; pages also have co-located `.css` files.
+
+### No API layer
+
+There are no backend calls. `axios` is installed but unused. All data lives in React state and resets on refresh. Design references are in `skeleton/`.
