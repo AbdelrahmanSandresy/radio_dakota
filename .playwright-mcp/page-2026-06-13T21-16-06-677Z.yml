@@ -1,0 +1,17 @@
+- generic [ref=e54]:
+  - generic [ref=e55]: Welcome To Radio Dakota
+  - generic [ref=e56]: Where the hits keep comin
+  - generic [ref=e57]:
+    - generic [ref=e58]: Now playing
+    - generic [ref=e59]: Bohemian Rhapsody – Queen
+  - generic [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: Playlist
+      - list [ref=e63]:
+        - listitem [ref=e76]:
+          - generic [ref=e77]: · Bohemian Rhapsody – Queen
+        - listitem [ref=e87]:
+          - generic [ref=e88]: · Blinding Lights – The Weeknd
+    - generic [ref=e65]:
+      - generic [ref=e66]: Add songs here
+      - button "Add a song" [ref=e89] [cursor=pointer]: +

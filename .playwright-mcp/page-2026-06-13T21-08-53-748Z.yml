@@ -1,0 +1,8 @@
+- generic [ref=e12]:
+  - generic [ref=e13]: Radio Dakota
+  - generic [ref=e14]: Please login
+  - generic [ref=e15]:
+    - generic [ref=e16]: "Station Password:"
+    - textbox "Station Password:" [active] [ref=e17]:
+      - /placeholder: password
+    - button "Enter" [ref=e18] [cursor=pointer]

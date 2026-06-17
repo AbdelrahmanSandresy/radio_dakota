@@ -1,0 +1,21 @@
+- generic [ref=e28]:
+  - generic [ref=e29]: Welcome To Radio Dakota
+  - generic [ref=e30]: Where the hits keep comin
+  - generic [ref=e31]:
+    - generic [ref=e32]: Now playing
+    - generic [ref=e33]: Nothing in queue
+  - generic [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]: Playlist
+      - list [ref=e37]:
+        - listitem [ref=e38]: Queue is empty
+    - generic [ref=e39]:
+      - generic [ref=e40]: Add songs here
+      - generic [ref=e42]:
+        - textbox "Song title" [active] [ref=e43]
+        - textbox "Artist" [ref=e44]
+        - spinbutton [ref=e45]
+        - textbox "Song URL" [ref=e46]
+        - generic [ref=e47]:
+          - button "Add" [ref=e48] [cursor=pointer]
+          - button "✕" [ref=e49] [cursor=pointer]
